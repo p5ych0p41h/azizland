@@ -22,63 +22,6 @@
             pointer-events: none;
             z-index: 5;
         }
-        .newyear-season-card {
-            margin-top: 24px;
-            padding: 20px 24px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, rgba(14, 24, 38, 0.94), rgba(19, 32, 52, 0.92));
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .newyear-season-body {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-width: 720px;
-        }
-        .newyear-season-badge {
-            display: inline-flex;
-            align-self: flex-start;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #7dd3fc;
-            background-color: rgba(56, 189, 248, 0.14);
-            padding: 3px 9px;
-            border-radius: var(--radius-xs);
-        }
-        .newyear-season-title {
-            font-size: 1.22rem;
-            font-weight: 750;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-        .newyear-season-text {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-        }
-        .newyear-season-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: var(--radius-xs);
-            background-color: #0284c7;
-            color: #ffffff;
-            font-size: 0.88rem;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: background-color 0.15s ease;
-        }
-        .newyear-season-btn:hover {
-            background-color: #0369a1;
-        }
     </style>
 </head>
 <body>
@@ -92,7 +35,7 @@
             </a>
             <nav class="nav-menu" aria-label="Основная навигация">
                 <a href="index.html" class="nav-item active">Главная</a>
-                <a href="halloween.html" class="nav-item">Тыквенный спас</a>
+                <a href="newyear.html" class="nav-item">Новый год</a>
                 <a href="magic.html" class="nav-item">Магия</a>
                 <a href="bosses.html" class="nav-item">Ивенты</a>
                 <a href="mechanics.html" class="nav-item">Механика</a>
@@ -172,17 +115,6 @@
                         <span class="stat-chip-label">Голосовой чат</span>
                         <span class="stat-chip-val">Встроенный 3D-голос, клавиша V</span>
                     </div>
-                </div>
-
-                <div class="newyear-season-card" id="newyearSeasonCard" data-season-end="2027-02-28T23:59:59+03:00">
-                    <div class="newyear-season-body">
-                        <span class="newyear-season-badge">Зимнее событие до 28 февраля</span>
-                        <h2 class="newyear-season-title">Новогодний Ивент и босс Крампус</h2>
-                        <p class="newyear-season-text">
-                            Праздничная ёлка со Снеговиками-хранителями и ежедневным подарком <code class="inline-cmd">/ny kit</code>, дикие Отмороженные Снеговики и Морозный Разбойник в мире, мировой босс Крампус в нечётные часы в :45 МСК и лавка наград <code class="inline-cmd">/ny</code>.
-                        </p>
-                    </div>
-                    <a href="newyear.html" class="newyear-season-btn">Открыть страницу ивента &rarr;</a>
                 </div>
             </div>
         </section>
@@ -284,11 +216,11 @@
                 </div>
 
                 <div class="bento-grid">
-                    <a href="halloween.html" class="card card-interactive col-6">
-                        <span class="card-kicker">Сезонное событие с 15 октября по 15 ноября</span>
-                        <h3 class="card-title">Тыквенный Спас</h3>
+                    <a href="newyear.html" class="card card-interactive col-6">
+                        <span class="card-kicker">Сезонное событие с 1 декабря по 28 февраля</span>
+                        <h3 class="card-title">Новый год и босс Крампус</h3>
                         <p class="card-text">
-                            Тыквенные шляпы на мобах с вероятностью 35%, ночной Тыквоголовый Рыцарь с шансом появления 1.5%, мировой босс Тыквенный Жнец на скелетном коне каждые два часа в 45 минут нечетного часа с 09:45 до 23:45 МСК. Приведены таблицы выпадения конфет и осколков, параметры Косы Жнеца и выплаты из Казны сервера.
+                            Заснеженный Спавн с наряженной ёлкой, Снеговиками-хранителями и ежедневным подарком, дикие Отмороженные Снеговики и Морозный Разбойник в мире, а также мировой босс Крампус каждые два часа в 45 минут нечетного часа с 09:45 до 23:45 МСК с трофеем «Рога Крампуса» и новогодней лавкой.
                         </p>
                         <div class="card-link-footer">
                             <span>Открыть руководство по ивенту</span>
@@ -391,10 +323,10 @@
                                 <td><strong>2. Стартовые наборы</strong></td>
                                 <td>
                                     <code class="inline-cmd">/kit start</code><br>
-                                    <code class="inline-cmd">/kit halloween</code><br>
+                                    <code class="inline-cmd">/kit newyear</code><br>
                                     <code class="inline-cmd">/kits</code>
                                 </td>
-                                <td>Выдает базовые инструменты и еду для старта, а также праздничный набор «Тыквенного Спаса» с резной тыквой, конфетами и пирогами.</td>
+                                <td>Выдает базовые инструменты и еду для старта, а также ежедневный новогодний подарок под ёлкой со сладостями, кристаллами и фейерверками.</td>
                             </tr>
                             <tr>
                                 <td><strong>3. Главное меню и Казна</strong></td>
@@ -562,12 +494,9 @@
         })();
 
         (function initNewYearSeason() {
-            const card = document.getElementById('newyearSeasonCard');
             const canvas = document.getElementById('winterSnowCanvas');
-            const endAttr = card && card.getAttribute('data-season-end');
-            const SEASON_END_MS = Date.parse(endAttr || '2027-02-28T23:59:59+03:00');
+            const SEASON_END_MS = Date.parse('2027-02-28T23:59:59+03:00');
             if (Date.now() > SEASON_END_MS) {
-                if (card) card.style.display = 'none';
                 if (canvas) canvas.style.display = 'none';
                 return;
             }

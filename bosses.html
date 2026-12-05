@@ -7,76 +7,8 @@
     <meta name="description" content="Полное руководство по мировым событиям сервера AZIZLAND: расписание и способности Владыки Бездны и Дракона Края в Энде, ежечасный Мусордроп, Кровавая Луна и Интеллектуальная Викторина.">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .winter-snow-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-        }
-        .newyear-season-card {
-            margin-top: 24px;
-            padding: 20px 24px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, rgba(13, 24, 38, 0.94), rgba(18, 33, 52, 0.92));
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .newyear-season-body {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-width: 720px;
-        }
-        .newyear-season-badge {
-            display: inline-flex;
-            align-self: flex-start;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #7dd3fc;
-            background-color: rgba(56, 189, 248, 0.14);
-            padding: 3px 9px;
-            border-radius: var(--radius-xs);
-        }
-        .newyear-season-title {
-            font-size: 1.22rem;
-            font-weight: 750;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-        .newyear-season-text {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-        }
-        .newyear-season-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: var(--radius-xs);
-            background-color: #0284c7;
-            color: #ffffff;
-            font-size: 0.88rem;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: background-color 0.15s ease;
-        }
-        .newyear-season-btn:hover {
-            background-color: #0369a1;
-        }
-    </style>
 </head>
 <body class="theme-void">
-    <canvas id="winterSnowCanvas" class="winter-snow-canvas" aria-hidden="true"></canvas>
 
     <header class="site-header">
         <div class="nav-inner">
@@ -86,7 +18,7 @@
             </a>
             <nav class="nav-menu" aria-label="Основная навигация">
                 <a href="index.html" class="nav-item">Главная</a>
-                <a href="halloween.html" class="nav-item">Тыквенный спас</a>
+                <a href="newyear.html" class="nav-item">Новый год</a>
                 <a href="magic.html" class="nav-item">Магия</a>
                 <a href="bosses.html" class="nav-item active">Ивенты</a>
                 <a href="mechanics.html" class="nav-item">Механика</a>
@@ -130,17 +62,6 @@
                         <span class="stat-chip-label">Викторина</span>
                         <span class="stat-chip-val">Каждые 5 минут</span>
                     </div>
-                </div>
-
-                <div class="newyear-season-card" id="newyearSeasonCard" data-season-end="2027-02-28T23:59:59+03:00">
-                    <div class="newyear-season-body">
-                        <span class="newyear-season-badge">Зимнее событие до 28 февраля</span>
-                        <h2 class="newyear-season-title">Новогодний Ивент: Крампус и Снеговики</h2>
-                        <p class="newyear-season-text">
-                            С 1 декабря по 28 февраля в нечётные часы в :45 МСК в Энде пробуждается мировой босс Крампус, в мире бродят дикие Отмороженные Снеговики, а на Спавне дежурят Снеговики-хранители с лавкой <code class="inline-cmd">/ny</code> и подарком <code class="inline-cmd">/ny kit</code>.
-                        </p>
-                    </div>
-                    <a href="newyear.html" class="newyear-season-btn">Руководство по ивенту &rarr;</a>
                 </div>
             </div>
         </section>
@@ -486,69 +407,5 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
-    <script>
-        (function initNewYearSeason() {
-            const card = document.getElementById('newyearSeasonCard');
-            const canvas = document.getElementById('winterSnowCanvas');
-            const endAttr = card && card.getAttribute('data-season-end');
-            const SEASON_END_MS = Date.parse(endAttr || '2027-02-28T23:59:59+03:00');
-            if (Date.now() > SEASON_END_MS) {
-                if (card) card.style.display = 'none';
-                if (canvas) canvas.style.display = 'none';
-                return;
-            }
-            if (!canvas) return;
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                canvas.style.display = 'none';
-                return;
-            }
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            let width = 0;
-            let height = 0;
-            const flakes = [];
-            const COUNT = 40;
-
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
-
-            for (let i = 0; i < COUNT; i++) {
-                flakes.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: 1 + Math.random() * 1.9,
-                    vy: 0.4 + Math.random() * 0.75,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    alpha: 0.16 + Math.random() * 0.3
-                });
-            }
-
-            function tick() {
-                ctx.clearRect(0, 0, width, height);
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    f.y += f.vy;
-                    f.x += f.vx + Math.sin(f.y * 0.015) * 0.2;
-                    if (f.y > height + 6) {
-                        f.y = -6;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width + 6) f.x = -6;
-                    if (f.x < -6) f.x = width + 6;
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(224, 242, 254, ' + f.alpha + ')';
-                    ctx.fill();
-                }
-                requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-        })();
-    </script>
 </body>
 </html>
