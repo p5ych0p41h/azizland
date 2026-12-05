@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний ивент и Ледяной Владыка : Вики сервера AZIZLAND</title>
+    <meta name="description" content="Полное руководство по зимнему событию «Новогодний Ивент» на сервере AZIZLAND: даты с 1 декабря по 28 февраля, праздничный Спавн с ёлкой, подарок /ny kit, Морозный Разбойник, мировой босс Ледяной Владыка и обменник /ny.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body.theme-winter {
+            --bg-canvas: #070b11;
+            --bg-surface: #0d141f;
+            --bg-elevated: #131d2c;
+            --bg-subtle: #19263a;
+
+            --border-hairline: #1d2d42;
+            --border-strong: #2c4363;
+
+            --accent-primary: #38bdf8;
+            --accent-primary-soft: rgba(56, 189, 248, 0.14);
+            --accent-secondary: #818cf8;
+            --accent-secondary-soft: rgba(129, 140, 248, 0.14);
+        }
+
+        body.theme-winter .site-header {
+            background-color: rgba(7, 11, 17, 0.9);
+        }
+
+        .winter-snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .frost-corner {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.24;
+            z-index: 0;
+        }
+
+        .frost-top-right {
+            top: 0;
+            right: 0;
+            width: 220px;
+            height: 220px;
+        }
+
+        .frost-top-left {
+            top: 0;
+            left: 0;
+            width: 180px;
+            height: 180px;
+            transform: scaleX(-1);
+        }
+
+        .card-frost {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 96px;
+            height: 96px;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        .winter-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 28px 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .winter-divider::before,
+        .winter-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+        }
+
+        .chance-badge.ice {
+            background-color: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+        }
+    </style>
+</head>
+<body class="theme-winter">
+    <canvas id="winterSnowCanvas" class="winter-snow-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/logo.png" alt="Герб AZIZLAND" class="brand-crest">
+                <span class="brand-name">AZIZ<span>LAND</span></span>
+            </a>
+            <nav class="nav-menu" aria-label="Основная навигация">
+                <a href="index.html" class="nav-item">Главная</a>
+                <a href="halloween.html" class="nav-item">Тыквенный спас</a>
+                <a href="magic.html" class="nav-item">Магия</a>
+                <a href="bosses.html" class="nav-item">Ивенты</a>
+                <a href="mechanics.html" class="nav-item">Механика</a>
+                <a href="stats.html" class="nav-item">Статистика</a>
+                <a href="rules.html" class="nav-item">Правила</a>
+            </nav>
+            <div class="nav-status-pill">
+                <span class="status-dot" id="navStatusDot"></span>
+                <span id="navStatusText">В сети</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <svg class="frost-corner frost-top-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M100 12V188M12 100H188M38 38L162 162M162 38L38 162" stroke="#38bdf8" stroke-width="1.4"/>
+                <path d="M100 34L84 50M100 34L116 50M100 166L84 150M100 166L116 150M34 100L50 84M34 100L50 116M166 100L150 84M166 100L150 116" stroke="#7dd3fc" stroke-width="1.2"/>
+                <circle cx="100" cy="100" r="24" stroke="#818cf8" stroke-width="1.1"/>
+            </svg>
+            <svg class="frost-corner frost-top-right" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M110 14V206M14 110H206M42 42L178 178M178 42L42 178" stroke="#38bdf8" stroke-width="1.4"/>
+                <path d="M110 38L92 56M110 38L128 56M110 182L92 164M110 182L128 164M38 110L56 92M38 110L56 128M182 110L164 92M182 110L164 128" stroke="#7dd3fc" stroke-width="1.2"/>
+                <circle cx="110" cy="110" r="28" stroke="#818cf8" stroke-width="1.1"/>
+            </svg>
+
+            <div class="container">
+                <div class="eyebrow">Ежегодное зимнее событие : с 1 декабря по 28 февраля МСК</div>
+                <div class="hero-crest-row">
+                    <svg class="hero-crest-large" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Снежинка Новогоднего ивента">
+                        <circle cx="36" cy="36" r="28" fill="#0d141f" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M36 12V60M12 36H60M19 19L53 53M53 19L19 53" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M36 18L30 24M36 18L42 24M36 54L30 48M36 54L42 48M18 36L24 30M18 36L24 42M54 36L48 30M54 36L48 42" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="36" cy="36" r="6" fill="#0d141f" stroke="#e0f2fe" stroke-width="2"/>
+                    </svg>
+                    <div>
+                        <h1 class="hero-title" style="margin-bottom: 6px;">Новогодний Ивент</h1>
+                        <p class="hero-slogan" style="margin-bottom: 0;">Охота за «Морозными Кристаллами» и битва с <mark>Ледяным Владыкой</mark></p>
+                    </div>
+                </div>
+                <p class="hero-lead">
+                    С 1 декабря по 28 февраля по московскому времени на сервере разворачивается большой зимний праздник. На Новогодней Площади Спавна возвышается наряженная ёлка с ежедневными подарками, в мире рыщут Морозные Разбойники, а в нечётные часы в Энде пробуждается мировой босс Ледяной Владыка. По окончании 28 февраля зимний сезон автоматически завершается до следующего декабря, а все полученные трофеи, мандарины и кристаллы сохраняются у игроков.
+                </p>
+
+                <div class="stat-row" style="margin-top: 28px;">
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">Зимний сезон</span>
+                        <span class="stat-chip-val">С 01.12 по 28.02 МСК</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">Подарок под ёлкой</span>
+                        <span class="stat-chip-val">/ny kit раз в 24 часа</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">Ледяной Владыка</span>
+                        <span class="stat-chip-val">Нечётные часы в :45 МСК</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-label">Новогодняя лавка</span>
+                        <span class="stat-chip-val">/ny</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="winter-spawn">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Праздничный Спавн и подарки</div>
+                    <h2 class="section-title">Новогодняя ёлка и ежедневный подарок <code class="inline-cmd">/ny kit</code></h2>
+                    <p class="section-desc">
+                        Сердцем зимнего праздника стала украшенная 31-блочная Новогодняя ёлка с 85 праздничными игрушками, возведённая на Новогодней Площади у северо-западного выхода со Спавна.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="card col-6">
+                        <svg class="card-frost" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M50 10V90M10 50H90M22 22L78 78M78 22L22 78" stroke="#38bdf8" stroke-width="1.4"/>
+                            <circle cx="50" cy="50" r="14" stroke="#818cf8" stroke-width="1.2"/>
+                        </svg>
+                        <span class="card-kicker">Центр праздника на Спавне</span>
+                        <h3 class="card-title">Праздничная площадь и Ледовый Автодром</h3>
+                        <p class="card-text">
+                            Прогуляться от главной площади Спавна к Новогодней ёлке можно по парадной парковой лестнице к северу от площади. Рядом расположены уютные скамейки, сквер, фонари и трасса Ледового Автодрома для заездов на лодках по синему льду.
+                        </p>
+                        <p class="card-text">
+                            Вся территория праздничного Спавна и площади с ёлкой круглосуточно защищена, а под ветвями игроков ждёт точка ежедневного новогоднего подарка.
+                        </p>
+                    </article>
+
+                    <article class="card col-6">
+                        <svg class="card-frost" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M50 10V90M10 50H90M22 22L78 78M78 22L22 78" stroke="#38bdf8" stroke-width="1.4"/>
+                            <circle cx="50" cy="50" r="14" stroke="#818cf8" stroke-width="1.2"/>
+                        </svg>
+                        <span class="card-kicker">Бесплатная награда каждые 24 часа</span>
+                        <h3 class="card-title">Ежедневный подарок <code class="inline-cmd">/ny kit</code></h3>
+                        <p class="card-text">
+                            Раз в <strong>24 часа</strong> каждый игрок может ввести команду <code class="inline-cmd">/ny kit</code> или нажать правую кнопку мыши по иконке ивента в меню <code class="inline-cmd">/menu</code>, чтобы забрать праздничный подарок под ёлкой.
+                        </p>
+                        <p class="card-text">
+                            Внутри набора выдаются <strong>«Новогодние Мандарины»</strong> с бодрящими эффектами, стартовые <strong>«Морозные Кристаллы»</strong> для обмена в лавке, фейерверки и полезные зимние припасы для охоты и боя.
+                        </p>
+                        <div class="stat-row">
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Перезарядка</span>
+                                <span class="stat-chip-val">24 часа</span>
+                            </div>
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Команда</span>
+                                <span class="stat-chip-val">/ny kit</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="frost-raider">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Опасный гость в обычном мире</div>
+                    <h2 class="section-title">Морозный Разбойник</h2>
+                    <p class="section-desc">
+                        Во время зимнего сезона в обычном мире можно столкнуться с Морозным Разбойником, который охотится на путешественников и охраняет запасы ледяных кристаллов.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="card col-6">
+                        <span class="card-kicker">Механика появления и атаки</span>
+                        <h3 class="card-title">Ледяной налётчик в диком мире</h3>
+                        <p class="card-text">
+                            «Морозный Разбойник» выходит в обычный мир под покровом зимы. Он закован в ледяную экипировку, заметно выделяется голубоватым контурным свечением и движется быстрее обычных монстров.
+                        </p>
+                        <p class="card-text">
+                            Удары Морозного Разбойника пробирают до костей и накладывают кратковременное <strong>Замедление</strong> с морозным эффектом замерзания, поэтому к встрече с ним стоит готовить зелья, Сферы или хорошую броню.
+                        </p>
+                    </article>
+
+                    <div class="col-6">
+                        <div class="spec-table-wrap" style="height: 100%;">
+                            <table class="spec-table">
+                                <thead>
+                                    <tr>
+                                        <th>Трофей с Морозного Разбойника</th>
+                                        <th>Ценность</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>«Морозный Кристалл»</strong></td>
+                                        <td>Основная валюта зимнего обменника <code class="inline-cmd">/ny</code> для покупки редкой экипировки.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>«Новогодний Мандарин»</strong></td>
+                                        <td>Праздничный плод, дающий Скорость и Регенерацию в дороге и сражении.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Очки прогрессии клана</strong></td>
+                                        <td>За победу над разбойником клан победителя получает дополнительные очки развития.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ice-lord">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Главный мировой босс зимы</div>
+                    <h2 class="section-title">Ледяной Владыка в Энде</h2>
+                    <p class="section-desc">
+                        Каждые два часа в 45 минут нечётного часа по московскому времени на арене Энда появляется Ледяной Владыка, чередуясь по расписанию с Владыкой Бездны.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="card col-8">
+                        <svg class="card-frost" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M50 10V90M10 50H90M22 22L78 78M78 22L22 78" stroke="#38bdf8" stroke-width="1.4"/>
+                            <circle cx="50" cy="50" r="14" stroke="#818cf8" stroke-width="1.2"/>
+                        </svg>
+                        <span class="card-kicker">Расписание и точка арены</span>
+                        <h3 class="card-title">Появление в нечётные часы в :45 МСК</h3>
+                        <p class="card-text">
+                            Босс пробуждается в измерении Энда ежедневно в <strong>09:45, 11:45, 13:45, 15:45, 17:45, 19:45, 21:45 и 23:45 по московскому времени</strong> на центральной площадке арены. Перед стартом сервер заранее предупреждает игроков в общем чате, а таймер до ближайшего выхода отображается в верхней панели и по команде <code class="inline-cmd">/events</code>.
+                        </p>
+                        <p class="card-text">
+                            Во время боя с Ледяным Владыкой на арене действует блокировка полёта и элитр, поэтому сражение идёт честно на поверхности острова. Если все бойцы покидают радиус арены и не возвращаются в бой, владыка стужи начинает быстро восстанавливать здоровье. На время схватки атаки Дракона Края ставятся на паузу.
+                        </p>
+                        <div class="stat-row">
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Время выхода</span>
+                                <span class="stat-chip-val">Нечётные часы в :45 МСК</span>
+                            </div>
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Место сражения</span>
+                                <span class="stat-chip-val">Центр Энда</span>
+                            </div>
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Контроль арены</span>
+                                <span class="stat-chip-val">Блокировка элитр и полёта</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Боевые приёмы</span>
+                        <h3 class="card-title">Ледяная буря и свита</h3>
+                        <p class="card-text">
+                            Ледяной Владыка периодически обрушивает на бойцов морозную волну, замедляя противников и сбивая темп атаки, а также призывает ледяных стражей, прикрывающих его в ближнем бою.
+                        </p>
+                        <p class="card-text">
+                            Для победы эффективнее всего объединяться в группу с кланом, использовать зелья и Мистические Сферы, а также запасаться «Новогодними Мандаринами» для быстрого восстановления сил.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="winter-divider" aria-hidden="true">
+                    <span>Легендарные зимние награды и трофеи</span>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="card col-4">
+                        <span class="card-kicker">Трофей лидера по урону</span>
+                        <h3 class="card-title">Корона Ледяного Владыки</h3>
+                        <p class="card-text">
+                            Именной шлем властелина зимы с усиленными защитными чарами и высокой прочностью. Выдаётся в инвентарь сильнейшему бойцу по итогам битвы и защищает владельца в самых тяжёлых рейдах.
+                        </p>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Боевой клинок</span>
+                        <h3 class="card-title">Ледяной Клинок Зимы</h3>
+                        <p class="card-text">
+                            Могучий меч с высокими боевыми чарами, при ударах вызывающий морозную стужу и замедляющий врага. Незаменим в охоте на элитных мобов и дуэлях.
+                        </p>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Магический артефакт</span>
+                        <h3 class="card-title">Посох Снегопада</h3>
+                        <p class="card-text">
+                            Зимний жезл, обрушивающий на противников поток ледяных зарядов и снежных вихрей, позволяя контролировать дистанцию на арене и в приключениях.
+                        </p>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Комплект защиты</span>
+                        <h3 class="card-title">Морозная Броня</h3>
+                        <p class="card-text">
+                            Части усиленного зимнего доспеха с высокими чарами Защиты и Прочности, созданные специально для затяжных сражений с боссами и ночных походов.
+                        </p>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Инструмент шахтёра</span>
+                        <h3 class="card-title">Ледяная Кирка</h3>
+                        <p class="card-text">
+                            Быстрая и долговечная кирка с чарами Эффективности, Удачи и Прочности, превращающая добычу редких руд и обсидиана в лёгкую прогулку.
+                        </p>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Праздничный расходник</span>
+                        <h3 class="card-title">Новогодний Мандарин</h3>
+                        <p class="card-text">
+                            Ароматное праздничное угощение, мгновенно придающее персонажу эффекты Скорости и Регенерации, чтобы переломить ход схватки или быстро добраться до цели.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ny-shop">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow">Обменник зимнего сезона</div>
+                    <h2 class="section-title">Новогодняя лавка <code class="inline-cmd">/ny</code></h2>
+                    <p class="section-desc">
+                        Все собранные «Морозные Кристаллы» с Морозных Разбойников, побед над Ледяным Владыкой и ежедневных подарков <code class="inline-cmd">/ny kit</code> можно обменять в праздничной лавке по команде <code class="inline-cmd">/ny</code> вплоть до 28 февраля МСК.
+                    </p>
+                </div>
+
+                <div class="spec-table-wrap">
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Раздел лавки <code class="inline-cmd">/ny</code></th>
+                                <th>Назначение и награды</th>
+                                <th>Срок действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Праздничные дары и ресурсы</strong></td>
+                                <td>Обмен «Морозных Кристаллов» на рубли из Казны сервера, алмазы, незеритовые слитки и запас «Новогодних Мандаринов».</td>
+                                <td><span class="chance-badge ice">До 28 февраля</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Трофейное оружие и инструменты</strong></td>
+                                <td>Выкуп гарантированных экземпляров «Ледяного Клинка Зимы», «Посоха Снегопада» и «Ледяной Кирки» за накопленные кристаллы.</td>
+                                <td><span class="chance-badge ice">До 28 февраля</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>«Морозная Броня» и артефакты</strong></td>
+                                <td>Части усиленного зимнего комплекта брони, а также полезные расходники для рейдов на мировых боссов.</td>
+                                <td><span class="chance-badge ice">До 28 февраля</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Подарок под ёлкой <code class="inline-cmd">/ny kit</code></strong></td>
+                                <td>Ежедневный бесплатный подарок с мандаринами, кристаллами и фейерверками доступен по кнопке прямо из меню или по команде.</td>
+                                <td><span class="chance-badge guaranteed">Раз в 24 часа</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>&#169; 2026 AZIZLAND</span>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+    <script>
+        (function initWinterSnowfall() {
+            const SEASON_END_MS = Date.parse('2027-02-28T23:59:59+03:00');
+            const canvas = document.getElementById('winterSnowCanvas');
+            if (!canvas) return;
+            if (Date.now() > SEASON_END_MS) {
+                canvas.style.display = 'none';
+                return;
+            }
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                canvas.style.display = 'none';
+                return;
+            }
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            const flakes = [];
+            const COUNT = 48;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < COUNT; i++) {
+                flakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1 + Math.random() * 2.1,
+                    vy: 0.45 + Math.random() * 0.85,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    alpha: 0.2 + Math.random() * 0.35
+                });
+            }
+
+            function tick() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.y += f.vy;
+                    f.x += f.vx + Math.sin(f.y * 0.015) * 0.22;
+                    if (f.y > height + 6) {
+                        f.y = -6;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 6) f.x = -6;
+                    if (f.x < -6) f.x = width + 6;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(224, 242, 254, ' + f.alpha + ')';
+                    ctx.fill();
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        })();
+    </script>
+</body>
+</html>
