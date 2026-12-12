@@ -448,7 +448,7 @@
                             На сервере исключена бесконтрольная эмиссия валюты: все денежные выплаты за скупку ресурсов в <code class="inline-cmd">/shop</code>, победы над боссами, мусордропы, викторину и квесты перечисляются непосредственно со счета <strong>Казны сервера</strong>, состояние которого открыто в меню <code class="inline-cmd">/kazna</code> или <code class="inline-cmd">/казна</code>. Стартовый капитал Центрального Банка составляет <strong>1 500 000 ₽</strong>, из которых <strong>250 000 ₽</strong> выделены в неприкосновенный защищенный резерв исключительно под оплату задач викторины и контрактов в <code class="inline-cmd">/quests</code>. Пополнение Казны производится каждые <strong>15 минут</strong> пропорционально числу активных игроков в сети, а также на <strong>100% от суммы всех покупок</strong> игроков в государственном магазине <code class="inline-cmd">/shop</code>, лавке сфер <code class="inline-cmd">/spheres</code>, системе кланов <code class="inline-cmd">/clan</code> и меню недвижимости <code class="inline-cmd">/dom</code>.
                         </p>
                         <p class="card-text">
-                            Прием и оборот товаров в государственном магазине связаны с живым <strong>Складом сервера</strong>. Когда в мире находятся активные игроки, шахты и угодья сервера каждые <strong>15 минут</strong> самостоятельно добывают и поддерживают рабочий запас базового сырья в пределах до 44% вместимости, не задевая порог снижения закупочной цены. Покупки игроков в <code class="inline-cmd">/shop</code> расходуют ресурсы со склада, а сдача добычи пополняет ячейки с применением ступенчатого курса скупки: при загрузке <strong>от 0 до 50%</strong> действует полная цена <strong>100%</strong>, <strong>от 50 до 80%</strong> выплачивается <strong>75%</strong>, <strong>от 80 до 99%</strong> выплачивается <strong>50%</strong>, а на отметке <strong>100%</strong> прием временно закрывается до переработки излишков серверным заводом либо выкупа товара другими игроками. Если на сервере никого нет, промыслы и переработка переходят в спящий режим и полностью сохраняют накопленные запасы до возвращения игроков. Суточная квота прямых продаж в <code class="inline-cmd">/shop</code> составляет <strong>60 000 ₽ на одного игрока</strong>.
+                            Прием и оборот товаров в государственном магазине связаны с живым <strong>Складом сервера</strong>. Когда в мире находятся активные игроки, шахты и угодья сервера каждые <strong>15 минут</strong> самостоятельно добывают и поддерживают рабочий запас базового сырья в пределах до 44% вместимости, не задевая порог снижения закупочной цены. Покупки игроков в <code class="inline-cmd">/shop</code> расходуют ресурсы со склада, а сдача добычи пополняет ячейки по ступенчатому курсу: при загрузке <strong>от 0 до 50%</strong> действует полная цена <strong>100%</strong>, <strong>от 50 до 80%</strong> выплачивается <strong>75%</strong>, <strong>от 80 до 99%</strong> выплачивается <strong>50%</strong>. Когда Основной склад заполняется на <strong>100%</strong>, продажа обычных ресурсов больше не останавливается: излишки автоматически уходят на <strong>Дневной Склад</strong> по курсу <strong>35%</strong> или <strong>25%</strong> без отмены пакетной сдачи, а ровно в <strong>00:00 МСК</strong> переезжают обратно на Основной склад. Жёсткая остановка при 100% сохраняется только для спавнеров. Суточная квота скупки в <code class="inline-cmd">/shop</code> до <strong>60 000 ₽</strong> идет по полному курсу, а от <strong>60 000 ₽ до 120 000 ₽</strong> продолжается по оптовому курсу <strong>60%</strong>.
                         </p>
                         <div class="stat-row">
                             <div class="stat-chip">
@@ -456,16 +456,79 @@
                                 <span class="stat-chip-val">1 500 000 ₽ · резерв 250 000 ₽</span>
                             </div>
                             <div class="stat-chip">
-                                <span class="stat-chip-label">Ступени курса скупки</span>
-                                <span class="stat-chip-val">100% · 75% · 50% · стоп на 100%</span>
+                                <span class="stat-chip-label">Основной и Дневной склад</span>
+                                <span class="stat-chip-val">100% · 75% · 50% · 35% · 25%</span>
                             </div>
                             <div class="stat-chip">
-                                <span class="stat-chip-label">Промыслы и завод склада</span>
-                                <span class="stat-chip-val">Каждые 15 мин при живом онлайне</span>
+                                <span class="stat-chip-label">Торговец, Кухня и Кузница</span>
+                                <span class="stat-chip-val">/trader · /cook · /forge +35 000 ₽</span>
                             </div>
                             <div class="stat-chip">
-                                <span class="stat-chip-label">Суточная квота скупки</span>
-                                <span class="stat-chip-val">60 000 ₽ на игрока</span>
+                                <span class="stat-chip-label">Суточная квота /shop</span>
+                                <span class="stat-chip-val">60 000 ₽ · опт до 120 000 ₽</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Приоритетные заказы · /trader</span>
+                        <h3 class="card-title">Торговец Дня с курсом 135%</h3>
+                        <p class="card-text">
+                            Каждый день в <strong>00:00 МСК</strong> в меню <code class="inline-cmd">/trader</code> или <code class="inline-cmd">/торговец</code> обновляются <strong>6 заказов дня</strong> на руды, урожай, трофеи охоты, промысел и 2 блюда с кухни. Торговец выкупает эти позиции по повышенному курсу <strong>135%</strong> от базовой цены.
+                        </p>
+                        <p class="card-text">
+                            Заказы дня используют отдельный суточный бюджет контрактов на <strong>35 000 ₽</strong>, не тратят квоту <code class="inline-cmd">/shop</code> и не зависят от заполненности Основного склада.
+                        </p>
+                        <div class="stat-row">
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Заказы дня</span>
+                                <span class="stat-chip-val">6 позиций по 135%</span>
+                            </div>
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Команды</span>
+                                <span class="stat-chip-val">/trader и /скупщик</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Переработка еды · /cook и /кухня</span>
+                        <h3 class="card-title">Кухня Шеф-Повара и 8 блюд</h3>
+                        <p class="card-text">
+                            Скопившуюся сырую еду и урожай можно переработать в <code class="inline-cmd">/cook</code> в <strong>8 фирменных блюд</strong> от Ягодного Штруделя и Ухи до Огненного Рамена и Императорского Пира. Блюда дают длительные баффы на скорость, спешку, регенерацию, силу и огнестойкость.
+                        </p>
+                        <p class="card-text">
+                            Готовые блюда можно выгодно сдать Шеф-Повару в той же вкладке или продать ещё дороже по заказу дня у Торговца.
+                        </p>
+                        <div class="stat-row">
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Рецепты</span>
+                                <span class="stat-chip-val">8 блюд с баффами</span>
+                            </div>
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Команды</span>
+                                <span class="stat-chip-val">/cook и /кухня</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card col-4">
+                        <span class="card-kicker">Перековка и скуп · /forge и /кузница</span>
+                        <h3 class="card-title">Кузница Трофеев до Остроты VIII</h3>
+                        <p class="card-text">
+                            Повторяющиеся клинки Тыквоголового, Косы Жнеца, Ледяные Клинки, Мечи Визер-Скелета, ивентовую броню и Ледяные Кирки можно объединять в <code class="inline-cmd">/forge</code>: два одинаковых трофея одной ступени складываются в усиленную версию с полной прочностью и пошлиной в Казну.
+                        </p>
+                        <p class="card-text">
+                            Мечи и косы закаляются до <strong>Остроты VIII</strong>, броня улучшается до <strong>Защиты VI</strong>, а ненужные трофеи из руки сдаются Оружейнику за рубли через <code class="inline-cmd">Shift + ПКМ</code>.
+                        </p>
+                        <div class="stat-row">
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Закалка мечей</span>
+                                <span class="stat-chip-val">VI · VII · VIII Острота</span>
+                            </div>
+                            <div class="stat-chip">
+                                <span class="stat-chip-label">Команды</span>
+                                <span class="stat-chip-val">/forge и /кузница</span>
                             </div>
                         </div>
                     </article>
@@ -718,9 +781,9 @@
                                 <td>Меню гильдии, Приват Цитадели клана до 600 000 блоков, фонд жетонов, клановые бустеры, сейф до 54 слотов, ежедневные квесты выживания и рейтинг бойцов по убийствам <code class="inline-cmd">/killtop</code>.</td>
                             </tr>
                             <tr>
-                                <td><strong>Казна, магазин и обмен</strong></td>
-                                <td><code class="inline-cmd">/kazna</code>, <code class="inline-cmd">/shop</code>, <code class="inline-cmd">/sellgui</code>, <code class="inline-cmd">/ah</code>, <code class="inline-cmd">/ah sell &lt;цена&gt;</code>, <code class="inline-cmd">/trade &lt;ник&gt;</code></td>
-                                <td>Центральный Банк и Склад сервера, государственный магазин с динамическим курсом скупки, пакетная сдача ресурсов, аукцион игроков и двухсторонний обмен предметами.</td>
+                                <td><strong>Казна, магазин, кухня и кузница</strong></td>
+                                <td><code class="inline-cmd">/kazna</code>, <code class="inline-cmd">/shop</code>, <code class="inline-cmd">/sellgui</code>, <code class="inline-cmd">/trader</code>, <code class="inline-cmd">/cook</code>, <code class="inline-cmd">/forge</code>, <code class="inline-cmd">/ah</code>, <code class="inline-cmd">/trade &lt;ник&gt;</code></td>
+                                <td>Центральный Банк и Основной/Дневной Склад сервера, магазин, пакетная сдача, Торговец Дня под 135%, Кухня Шеф-Повара, Кузница Трофеев, аукцион и обмен.</td>
                             </tr>
                             <tr>
                                 <td><strong>Лавка-удачи «Бурмалда», Алтарь Магии и Апгрейдер</strong></td>
