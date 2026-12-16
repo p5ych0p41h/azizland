@@ -339,7 +339,7 @@
                 <div class="stats-live-bar">
                     <div class="stats-live-indicator">
                         <span class="live-pulse"></span>
-                        <span>Автоматическая синхронизация с сервером. Срез данных: <strong id="statUpdatedAt" class="mono-num">15.12.2026 18:20 МСК</strong></span>
+                        <span>Автоматическая синхронизация с сервером. Срез данных: <strong id="statUpdatedAt" class="mono-num">16.12.2026 12:25 МСК</strong></span>
                     </div>
                     <button type="button" class="copy-btn" id="btnRefreshStats" onclick="fetchLiveStats(true)">Обновить сводку</button>
                 </div>
@@ -347,37 +347,37 @@
                 <div class="kpi-grid">
                     <div class="kpi-card">
                         <span class="kpi-label">Текущий резерв Казны</span>
-                        <div class="kpi-value val-green" id="kpiTreasuryBalance">12 572 122 ₽</div>
+                        <div class="kpi-value val-green" id="kpiTreasuryBalance">12 618 766 ₽</div>
                         <div class="kpi-sub">
                             <span>Старт: 1 000 000 ₽</span>
-                            <strong id="kpiTreasuryGrowth" style="color:#22c55e;">+11 572 122 ₽</strong>
+                            <strong id="kpiTreasuryGrowth" style="color:#22c55e;">+11 618 766 ₽</strong>
                         </div>
                     </div>
 
                     <div class="kpi-card">
                         <span class="kpi-label">Куплено в магазине /shop</span>
-                        <div class="kpi-value val-gold" id="kpiShopBuyRub">9 191 184 ₽</div>
+                        <div class="kpi-value val-gold" id="kpiShopBuyRub">9 312 389 ₽</div>
                         <div class="kpi-sub">
-                            <span id="kpiShopBuyTx">Сделок: 7 175</span>
-                            <strong id="kpiShopBuyItems">134 479 шт.</strong>
+                            <span id="kpiShopBuyTx">Сделок: 7 267</span>
+                            <strong id="kpiShopBuyItems">137 578 шт.</strong>
                         </div>
                     </div>
 
                     <div class="kpi-card">
                         <span class="kpi-label">Продано на Склад /shop</span>
-                        <div class="kpi-value" id="kpiShopSellRub">3 037 102 ₽</div>
+                        <div class="kpi-value" id="kpiShopSellRub">3 043 382 ₽</div>
                         <div class="kpi-sub">
-                            <span id="kpiShopSellTx">Сделок: 1 213</span>
-                            <strong id="kpiShopSellItems">219 479 шт.</strong>
+                            <span id="kpiShopSellTx">Сделок: 1 237</span>
+                            <strong id="kpiShopSellItems">254 750 шт.</strong>
                         </div>
                     </div>
 
                     <div class="kpi-card">
                         <span class="kpi-label">Сумма денег у всех игроков</span>
-                        <div class="kpi-value" id="kpiM1Supply">13 309 201 ₽</div>
+                        <div class="kpi-value" id="kpiM1Supply">13 297 357 ₽</div>
                         <div class="kpi-sub">
                             <span id="kpiPlayersCount">Игроков: 108</span>
-                            <strong id="kpiCoverage" style="color:#22c55e;">Казна: 94.5%</strong>
+                            <strong id="kpiCoverage" style="color:#22c55e;">Казна: 94.9%</strong>
                         </div>
                     </div>
                 </div>
@@ -385,7 +385,7 @@
                 <div class="kpi-grid" style="margin-top: 16px;">
                     <div class="kpi-card">
                         <span class="kpi-label">Чистая прибыль магазина</span>
-                        <div class="kpi-value val-green" id="kpiShopNetProfit">+6 154 082 ₽</div>
+                        <div class="kpi-value val-green" id="kpiShopNetProfit">+6 269 007 ₽</div>
                         <div class="kpi-sub">
                             <span>Сальдо /shop</span>
                             <strong>Приток в Казну</strong>
@@ -394,19 +394,19 @@
 
                     <div class="kpi-card">
                         <span class="kpi-label">Доход Казны за сегодня</span>
-                        <div class="kpi-value val-green" id="kpiTodayIncome">+63 497 ₽</div>
+                        <div class="kpi-value val-green" id="kpiTodayIncome">0 ₽</div>
                         <div class="kpi-sub">
-                            <span id="kpiTodayBuyLabel">Магазин: 23 376 ₽</span>
-                            <strong id="kpiTodayOtherIncome">Услуги: 40 121 ₽</strong>
+                            <span id="kpiTodayBuyLabel">Магазин: 0 ₽</span>
+                            <strong id="kpiTodayOtherIncome">Услуги: 0 ₽</strong>
                         </div>
                     </div>
 
                     <div class="kpi-card">
                         <span class="kpi-label">Расход Казны за сегодня</span>
-                        <div class="kpi-value val-red" id="kpiTodayExpense">-54 504 ₽</div>
+                        <div class="kpi-value val-red" id="kpiTodayExpense">0 ₽</div>
                         <div class="kpi-sub">
-                            <span id="kpiTodaySellLabel">Скупка: 1 ₽</span>
-                            <strong id="kpiTodayRewardsExpense">Премии: 54 503 ₽</strong>
+                            <span id="kpiTodaySellLabel">Скупка: 0 ₽</span>
+                            <strong id="kpiTodayRewardsExpense">Премии: 0 ₽</strong>
                         </div>
                     </div>
 
@@ -415,7 +415,7 @@
                         <div class="kpi-value" id="kpiMedianBalance">3 153 ₽</div>
                         <div class="kpi-sub">
                             <span>Среднее с топом</span>
-                            <strong id="kpiMeanBalance">160 322 ₽</strong>
+                            <strong id="kpiMeanBalance">160 179 ₽</strong>
                         </div>
                     </div>
                 </div>
@@ -448,11 +448,11 @@
 
                     <div class="ratio-bar-wrap">
                         <div class="ratio-stats-row">
-                            <span><strong>Приток в Казну от покупок в /shop:</strong> <span id="barBuyLabel" class="mono-num" style="color:#22c55e;">9 191 184 ₽, 75.2% оборота</span></span>
-                            <span><strong>Выплаты из Казны за скупку ресурсов:</strong> <span id="barSellLabel" class="mono-num" style="color:#ef4444;">3 037 102 ₽, 24.8% оборота</span></span>
+                            <span><strong>Приток в Казну от покупок в /shop:</strong> <span id="barBuyLabel" class="mono-num" style="color:#22c55e;">9 312 389 ₽, 75.4% оборота</span></span>
+                            <span><strong>Выплаты из Казны за скупку ресурсов:</strong> <span id="barSellLabel" class="mono-num" style="color:#ef4444;">3 043 382 ₽, 24.6% оборота</span></span>
                         </div>
                         <div class="ratio-bar-track">
-                            <div class="ratio-bar-fill-buy" id="ratioBarBuyFill" style="width: 75.2%;"></div>
+                            <div class="ratio-bar-fill-buy" id="ratioBarBuyFill" style="width: 75.4%;"></div>
                         </div>
                         <p class="card-text" style="font-size:0.84rem;">
                             За счет прогрессивного снижения закупочных цен при переполнении Склада и суточного лимита скупки игроки вкладывают в покупку редких книг, спавнеров, алмазных блоков и расходников в десятки раз больше средств, чем выводят через продажу сырья.
@@ -968,29 +968,29 @@
     <script src="app.js"></script>
     <script>
         let currentStatsData = {
-          "updated_at_iso": "2026-12-15T18:20:28+03:00",
-          "updated_at_human": "15.12.2026 18:20 МСК",
-          "online_players": 1,
+          "updated_at_iso": "2026-12-16T12:25:28+03:00",
+          "updated_at_human": "16.12.2026 12:25 МСК",
+          "online_players": 0,
           "treasury": {
-            "balance_rub": 12572122.23,
+            "balance_rub": 12618765.85,
             "initial_rub": 1000000.0,
-            "net_growth_rub": 11572122.23,
-            "growth_multiplier": 12.57,
-            "today_income_rub": 63497.0,
-            "today_shop_buy_rub": 23376.0,
-            "today_other_income_rub": 40121.0,
-            "today_expense_rub": 54504.04,
-            "today_shop_sell_rub": 1.35,
-            "today_rewards_expense_rub": 54502.69,
-            "today_net_rub": 8992.96,
-            "day_key": "2026-12-15",
-            "m1_supply_rub": 13309200.56,
+            "net_growth_rub": 11618765.85,
+            "growth_multiplier": 12.62,
+            "today_income_rub": 0.0,
+            "today_shop_buy_rub": 0.0,
+            "today_other_income_rub": 0.0,
+            "today_expense_rub": 0.0,
+            "today_shop_sell_rub": 0.0,
+            "today_rewards_expense_rub": 0.0,
+            "today_net_rub": 0.0,
+            "day_key": "2026-12-16",
+            "m1_supply_rub": 13297356.94,
             "real_players_count": 108,
             "active_econ_players_count": 83,
-            "mean_balance_rub": 160321.69,
+            "mean_balance_rub": 160179.0,
             "median_balance_rub": 3153.2,
-            "gini": 0.8671,
-            "coverage_ratio_pct": 94.5,
+            "gini": 0.8664,
+            "coverage_ratio_pct": 94.9,
             "wealth_tiers": [
               {
                 "tier": "Миллионеры: от 1 000 000 ₽",
@@ -1003,24 +1003,24 @@
               {
                 "tier": "Крупный капитал: от 100 000 до 999 999 ₽",
                 "players": 13,
-                "total_rub": 6509114.39,
-                "avg_rub": 500701.11,
-                "share_rub_pct": 48.9,
+                "total_rub": 6487689.09,
+                "avg_rub": 499053.01,
+                "share_rub_pct": 48.8,
                 "share_players_pct": 12.0
               },
               {
                 "tier": "Средний класс: от 10 000 до 99 999 ₽",
                 "players": 17,
-                "total_rub": 739448.27,
-                "avg_rub": 43496.96,
+                "total_rub": 748979.95,
+                "avg_rub": 44057.64,
                 "share_rub_pct": 5.6,
                 "share_players_pct": 15.7
               },
               {
                 "tier": "Рабочий бюджет: от 1 000 до 9 999 ₽",
                 "players": 14,
-                "total_rub": 66708.51,
-                "avg_rub": 4764.89,
+                "total_rub": 66758.51,
+                "avg_rub": 4768.47,
                 "share_rub_pct": 0.5,
                 "share_players_pct": 13.0
               },
@@ -1035,19 +1035,19 @@
             ]
           },
           "shop": {
-            "buy_tx": 7175,
-            "buy_items": 134479,
-            "buy_rub": 9191184.0,
-            "sell_tx": 1213,
-            "sell_items": 219479,
-            "sell_rub": 3037101.86,
-            "net_profit_rub": 6154082.14,
-            "today_buy_tx": 20,
-            "today_buy_items": 340,
-            "today_buy_rub": 23376.0,
-            "today_sell_tx": 1,
-            "today_sell_items": 3,
-            "today_sell_rub": 1.35,
+            "buy_tx": 7267,
+            "buy_items": 137578,
+            "buy_rub": 9312389.0,
+            "sell_tx": 1237,
+            "sell_items": 254750,
+            "sell_rub": 3043382.24,
+            "net_profit_rub": 6269006.76,
+            "today_buy_tx": 0,
+            "today_buy_items": 0,
+            "today_buy_rub": 0.0,
+            "today_sell_tx": 0,
+            "today_sell_items": 0,
+            "today_sell_rub": 0.0,
             "top_bought_by_rub": [
               {
                 "name": "Алмазный блок",
@@ -1075,21 +1075,21 @@
               },
               {
                 "name": "Взрывное зелье",
-                "qty": 365,
-                "rub": 421240.0,
-                "tx": 313
+                "qty": 384,
+                "rub": 435450.0,
+                "tx": 332
               },
               {
                 "name": "Тотем бессмертия",
-                "qty": 108,
-                "rub": 327500.0,
-                "tx": 41
+                "qty": 124,
+                "rub": 383500.0,
+                "tx": 42
               },
               {
                 "name": "Пузырек опыта",
-                "qty": 3363,
-                "rub": 252225.0,
-                "tx": 55
+                "qty": 3427,
+                "rub": 257025.0,
+                "tx": 56
               },
               {
                 "name": "Зелье",
@@ -1119,27 +1119,27 @@
               },
               {
                 "name": "Земля",
-                "qty": 13257,
-                "rub": 26828.0,
-                "tx": 242
+                "qty": 13513,
+                "rub": 27596.0,
+                "tx": 246
               },
               {
                 "name": "Фейерверк",
-                "qty": 6872,
-                "rub": 68690.0,
-                "tx": 1006
+                "qty": 6936,
+                "rub": 69330.0,
+                "tx": 1007
+              },
+              {
+                "name": "Порох",
+                "qty": 6323,
+                "rub": 97725.0,
+                "tx": 115
               },
               {
                 "name": "Морковь",
                 "qty": 5092,
                 "rub": 40736.0,
                 "tx": 97
-              },
-              {
-                "name": "Порох",
-                "qty": 4595,
-                "rub": 70077.0,
-                "tx": 88
               },
               {
                 "name": "Еловые доски",
@@ -1149,9 +1149,15 @@
               },
               {
                 "name": "Пузырек опыта",
-                "qty": 3363,
-                "rub": 252225.0,
-                "tx": 55
+                "qty": 3427,
+                "rub": 257025.0,
+                "tx": 56
+              },
+              {
+                "name": "Сахарный тростник",
+                "qty": 2973,
+                "rub": 14865.0,
+                "tx": 65
               },
               {
                 "name": "Камень",
@@ -1164,12 +1170,6 @@
                 "qty": 2436,
                 "rub": 50955.0,
                 "tx": 180
-              },
-              {
-                "name": "Сахарный тростник",
-                "qty": 2397,
-                "rub": 11985.0,
-                "tx": 56
               }
             ],
             "top_sold_by_rub": [
@@ -1236,28 +1236,28 @@
             ],
             "top_sold_by_qty": [
               {
+                "name": "Сладкие ягоды",
+                "qty": 39319,
+                "rub": 6757.61,
+                "tx": 28
+              },
+              {
                 "name": "Эндер-жемчуг",
                 "qty": 36810,
                 "rub": 8430.78,
                 "tx": 212
               },
               {
+                "name": "Гнилая плоть",
+                "qty": 27276,
+                "rub": 4159.25,
+                "tx": 68
+              },
+              {
                 "name": "Жареная свинина",
                 "qty": 23257,
                 "rub": 66379.78,
                 "tx": 134
-              },
-              {
-                "name": "Гнилая плоть",
-                "qty": 22092,
-                "rub": 2820.57,
-                "tx": 65
-              },
-              {
-                "name": "Сладкие ягоды",
-                "qty": 14923,
-                "rub": 2120.87,
-                "tx": 12
               },
               {
                 "name": "Нить",
@@ -1272,16 +1272,16 @@
                 "tx": 65
               },
               {
+                "name": "Бамбук",
+                "qty": 13284,
+                "rub": 626.56,
+                "tx": 23
+              },
+              {
                 "name": "Паучий глаз",
                 "qty": 10091,
                 "rub": 1921.53,
                 "tx": 16
-              },
-              {
-                "name": "Бамбук",
-                "qty": 7593,
-                "rub": 321.6,
-                "tx": 18
               },
               {
                 "name": "Кость",
@@ -1299,15 +1299,15 @@
             "top_buyers": [
               {
                 "name": "krotik_pokoyo42",
-                "qty": 58385,
-                "rub": 2723974.0,
-                "tx": 1521
+                "qty": 59124,
+                "rub": 2753298.0,
+                "tx": 1552
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 28251,
-                "rub": 2539566.0,
-                "tx": 944
+                "qty": 28283,
+                "rub": 2544849.0,
+                "tx": 960
               },
               {
                 "name": "Andrew_Prime",
@@ -1317,9 +1317,9 @@
               },
               {
                 "name": "Dar_8742",
-                "qty": 8094,
-                "rub": 513686.0,
-                "tx": 238
+                "qty": 10414,
+                "rub": 600214.0,
+                "tx": 275
               },
               {
                 "name": "elemental",
@@ -1361,9 +1361,9 @@
             "top_sellers": [
               {
                 "name": "krotik_pokoyo42",
-                "qty": 36304,
-                "rub": 743627.1,
-                "tx": 106
+                "qty": 66391,
+                "rub": 748568.8,
+                "tx": 127
               },
               {
                 "name": "elemental",
@@ -1373,9 +1373,9 @@
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 47140,
-                "rub": 372922.53,
-                "tx": 74
+                "qty": 52324,
+                "rub": 374261.21,
+                "tx": 77
               },
               {
                 "name": "Rat_3000",
@@ -1507,9 +1507,9 @@
               },
               {
                 "hour": 14,
-                "buy_rub": 203796.0,
+                "buy_rub": 203917.0,
                 "sell_rub": 183632.0,
-                "tx": 298
+                "tx": 303
               },
               {
                 "hour": 15,
@@ -1531,27 +1531,27 @@
               },
               {
                 "hour": 18,
-                "buy_rub": 708144.0,
+                "buy_rub": 794774.0,
                 "sell_rub": 127167.6,
-                "tx": 766
+                "tx": 804
               },
               {
                 "hour": 19,
-                "buy_rub": 421402.0,
-                "sell_rub": 303028.93,
-                "tx": 858
+                "buy_rub": 435446.0,
+                "sell_rub": 304367.61,
+                "tx": 883
               },
               {
                 "hour": 20,
-                "buy_rub": 492907.0,
+                "buy_rub": 513277.0,
                 "sell_rub": 156432.67,
-                "tx": 925
+                "tx": 951
               },
               {
                 "hour": 21,
-                "buy_rub": 1423781.0,
-                "sell_rub": 383483.65,
-                "tx": 1022
+                "buy_rub": 1423821.0,
+                "sell_rub": 388425.35,
+                "tx": 1044
               },
               {
                 "hour": 22,
@@ -1570,140 +1570,140 @@
           "warehouse": [
             {
               "name": "Алмаз",
-              "stock": 211,
+              "stock": 218,
               "max": 1024,
               "fill_pct": 21,
               "rate_pct": 100
             },
             {
               "name": "Незеритовый слиток",
-              "stock": 23,
+              "stock": 25,
               "max": 128,
-              "fill_pct": 18,
+              "fill_pct": 20,
               "rate_pct": 100
             },
             {
               "name": "Древний обломок",
-              "stock": 45,
+              "stock": 51,
               "max": 256,
-              "fill_pct": 18,
+              "fill_pct": 20,
               "rate_pct": 100
             },
             {
               "name": "Железный слиток",
-              "stock": 592,
+              "stock": 590,
               "max": 2048,
               "fill_pct": 29,
               "rate_pct": 100
             },
             {
               "name": "Золотой слиток",
-              "stock": 463,
+              "stock": 539,
               "max": 2048,
-              "fill_pct": 23,
+              "fill_pct": 26,
               "rate_pct": 100
             },
             {
               "name": "Медный слиток",
-              "stock": 602,
+              "stock": 687,
               "max": 2048,
-              "fill_pct": 29,
+              "fill_pct": 34,
               "rate_pct": 100
             },
             {
               "name": "Изумруд",
-              "stock": 384,
+              "stock": 440,
               "max": 2048,
-              "fill_pct": 19,
+              "fill_pct": 21,
               "rate_pct": 100
             },
             {
               "name": "Редстоуновая пыль",
-              "stock": 520,
+              "stock": 544,
               "max": 2048,
-              "fill_pct": 25,
+              "fill_pct": 27,
               "rate_pct": 100
             },
             {
               "name": "Лазурит",
-              "stock": 493,
+              "stock": 483,
               "max": 2048,
               "fill_pct": 24,
               "rate_pct": 100
             },
             {
               "name": "Уголь",
-              "stock": 667,
+              "stock": 637,
               "max": 2048,
-              "fill_pct": 33,
+              "fill_pct": 31,
               "rate_pct": 100
             },
             {
               "name": "Пшеница",
-              "stock": 1167,
+              "stock": 1325,
               "max": 4096,
-              "fill_pct": 28,
+              "fill_pct": 32,
               "rate_pct": 100
             },
             {
               "name": "Морковь",
+              "stock": 1076,
+              "max": 4096,
+              "fill_pct": 26,
+              "rate_pct": 100
+            },
+            {
+              "name": "Картофель",
+              "stock": 1171,
+              "max": 4096,
+              "fill_pct": 29,
+              "rate_pct": 100
+            },
+            {
+              "name": "Тыква",
               "stock": 1034,
               "max": 4096,
               "fill_pct": 25,
               "rate_pct": 100
             },
             {
-              "name": "Картофель",
-              "stock": 1085,
+              "name": "Арбуз",
+              "stock": 1076,
               "max": 4096,
               "fill_pct": 26,
               "rate_pct": 100
             },
             {
-              "name": "Тыква",
-              "stock": 958,
-              "max": 4096,
-              "fill_pct": 23,
-              "rate_pct": 100
-            },
-            {
-              "name": "Арбуз",
-              "stock": 908,
-              "max": 4096,
-              "fill_pct": 22,
-              "rate_pct": 100
-            },
-            {
               "name": "Сахарный тростник",
-              "stock": 1306,
+              "stock": 1270,
               "max": 4096,
-              "fill_pct": 32,
+              "fill_pct": 31,
               "rate_pct": 100
             },
             {
               "name": "Незерский нарост",
-              "stock": 822,
+              "stock": 845,
               "max": 4096,
-              "fill_pct": 20,
+              "fill_pct": 21,
               "rate_pct": 100
             },
             {
               "name": "Гнилая плоть",
-              "stock": 1131,
+              "stock": 4096,
+              "max": 4096,
+              "fill_pct": 100,
+              "rate_pct": 35
+            },
+            {
+              "name": "Кость",
+              "stock": 1151,
               "max": 4096,
               "fill_pct": 28,
               "rate_pct": 100
             },
             {
-              "name": "Кость",
-              "stock": 985,
-              "max": 4096,
-              "fill_pct": 24,
-              "rate_pct": 100
-            },
-            {
               "name": "Порох",
-              "stock": 787,
+              "stock": 788,
               "max": 4096,
               "fill_pct": 19,
               "rate_pct": 100
@@ -1955,7 +1955,7 @@
               {
                 "name": "Dar_8742",
                 "qty": 0,
-                "rub": 488262.35,
+                "rub": 401734.35,
                 "tx": 0
               }
             ],
@@ -1963,19 +1963,19 @@
               {
                 "name": "KOSMO",
                 "qty": 6,
-                "rub": 175226.0,
+                "rub": 175231.0,
                 "tx": 0
               },
               {
                 "name": "CHAOS",
                 "qty": 6,
-                "rub": 51129.0,
+                "rub": 53779.0,
                 "tx": 0
               },
               {
                 "name": "RIBKI",
                 "qty": 5,
-                "rub": 87222.0,
+                "rub": 88335.0,
                 "tx": 0
               },
               {
@@ -2012,7 +2012,7 @@
               },
               {
                 "name": "krotik_pokoyo42",
-                "qty": 168,
+                "qty": 169,
                 "rub": 0.0,
                 "tx": 0
               },
@@ -2024,7 +2024,7 @@
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 96,
+                "qty": 97,
                 "rub": 0.0,
                 "tx": 0
               },
@@ -2080,13 +2080,13 @@
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 32123,
+                "qty": 32174,
                 "rub": 0.0,
                 "tx": 0
               },
               {
                 "name": "Sakenzel",
-                "qty": 31133,
+                "qty": 31224,
                 "rub": 0.0,
                 "tx": 0
               },
@@ -2098,7 +2098,7 @@
               },
               {
                 "name": "krotik_pokoyo42",
-                "qty": 15907,
+                "qty": 16098,
                 "rub": 0.0,
                 "tx": 0
               },
@@ -2116,7 +2116,7 @@
               },
               {
                 "name": "frostflux",
-                "qty": 10301,
+                "qty": 10338,
                 "rub": 0.0,
                 "tx": 0
               },
@@ -2142,8 +2142,8 @@
               },
               {
                 "name": "Sakenzel",
-                "qty": 221,
-                "rub": 221.5,
+                "qty": 222,
+                "rub": 222.7,
                 "tx": 0
               },
               {
@@ -2154,20 +2154,20 @@
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 142,
-                "rub": 142.6,
+                "qty": 145,
+                "rub": 145.0,
                 "tx": 0
               },
               {
                 "name": "frostflux",
-                "qty": 109,
-                "rub": 109.8,
+                "qty": 111,
+                "rub": 111.1,
                 "tx": 0
               },
               {
                 "name": "krotik_pokoyo42",
-                "qty": 105,
-                "rub": 105.1,
+                "qty": 108,
+                "rub": 108.3,
                 "tx": 0
               },
               {
@@ -2192,8 +2192,8 @@
             "top_miners": [
               {
                 "name": "Sakenzel",
-                "qty": 3877,
-                "rub": 2673.0,
+                "qty": 3887,
+                "rub": 2683.0,
                 "tx": 1202
               },
               {
@@ -2266,8 +2266,8 @@
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 463,
-                "rub": 463.0,
+                "qty": 476,
+                "rub": 476.0,
                 "tx": 8
               },
               {
@@ -2289,6 +2289,12 @@
                 "tx": 16
               },
               {
+                "name": "krotik_pokoyo42",
+                "qty": 163,
+                "rub": 163.0,
+                "tx": 6
+              },
+              {
                 "name": "elemental",
                 "qty": 161,
                 "rub": 161.0,
@@ -2301,29 +2307,23 @@
                 "tx": 0
               },
               {
-                "name": "cthutq110312",
+                "name": "Sakenzel",
                 "qty": 135,
                 "rub": 135.0,
-                "tx": 5
-              },
-              {
-                "name": "Fed52",
-                "qty": 120,
-                "rub": 120.0,
-                "tx": 5
+                "tx": 7
               }
             ],
             "top_travelers": [
               {
                 "name": "Sakenzel",
-                "qty": 1104,
-                "rub": 1103.8,
-                "tx": 605
+                "qty": 1111,
+                "rub": 1110.9,
+                "tx": 608
               },
               {
                 "name": "Farel_Kartel",
-                "qty": 845,
-                "rub": 844.7,
+                "qty": 848,
+                "rub": 848.4,
                 "tx": 597
               },
               {
@@ -2351,16 +2351,16 @@
                 "tx": 339
               },
               {
+                "name": "krotik_pokoyo42",
+                "qty": 402,
+                "rub": 401.8,
+                "tx": 280
+              },
+              {
                 "name": "Fortenit",
                 "qty": 398,
                 "rub": 398.2,
                 "tx": 67
-              },
-              {
-                "name": "krotik_pokoyo42",
-                "qty": 396,
-                "rub": 396.1,
-                "tx": 276
               },
               {
                 "name": "OmegsBro",
@@ -2390,8 +2390,8 @@
               },
               {
                 "name": "frostflux",
-                "qty": 663,
-                "rub": 109.8,
+                "qty": 687,
+                "rub": 111.1,
                 "tx": 0
               },
               {
@@ -2426,14 +2426,14 @@
               },
               {
                 "name": "Sakenzel",
-                "qty": 317,
-                "rub": 221.5,
+                "qty": 319,
+                "rub": 222.7,
                 "tx": 0
               },
               {
                 "name": "krotik_pokoyo42",
                 "qty": 304,
-                "rub": 105.1,
+                "rub": 108.3,
                 "tx": 0
               }
             ],
@@ -2462,114 +2462,6 @@
             ]
           },
           "timeseries": [
-            {
-              "time": "13.12 19:02",
-              "treasury": 12311143.04,
-              "m1": 13470182.18,
-              "players": 107
-            },
-            {
-              "time": "13.12 20:02",
-              "treasury": 12300903.04,
-              "m1": 13482822.18,
-              "players": 107
-            },
-            {
-              "time": "13.12 21:02",
-              "treasury": 12304303.04,
-              "m1": 13482822.18,
-              "players": 107
-            },
-            {
-              "time": "13.12 22:03",
-              "treasury": 12296729.04,
-              "m1": 13498893.75,
-              "players": 107
-            },
-            {
-              "time": "13.12 23:03",
-              "treasury": 12264069.04,
-              "m1": 13538353.75,
-              "players": 107
-            },
-            {
-              "time": "14.12 00:03",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 01:03",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 02:03",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 03:05",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 04:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 05:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 06:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 07:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 08:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 09:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 10:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 11:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
-            {
-              "time": "14.12 12:00",
-              "treasury": 12266759.76,
-              "m1": 13539063.03,
-              "players": 107
-            },
             {
               "time": "14.12 13:00",
               "treasury": 12266759.76,
@@ -2748,6 +2640,114 @@
               "time": "15.12 18:00",
               "treasury": 12570467.23,
               "m1": 13309155.56,
+              "players": 108
+            },
+            {
+              "time": "15.12 19:00",
+              "treasury": 12657177.23,
+              "m1": 13231045.56,
+              "players": 108
+            },
+            {
+              "time": "15.12 20:00",
+              "treasury": 12634482.55,
+              "m1": 13268240.24,
+              "players": 108
+            },
+            {
+              "time": "15.12 21:00",
+              "treasury": 12633217.55,
+              "m1": 13275805.24,
+              "players": 108
+            },
+            {
+              "time": "15.12 22:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "15.12 23:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 00:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 01:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 02:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 03:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 04:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 05:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 06:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 07:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 08:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 09:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 10:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 11:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
+              "players": 108
+            },
+            {
+              "time": "16.12 12:00",
+              "treasury": 12618765.85,
+              "m1": 13297356.94,
               "players": 108
             }
           ]
